@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administrácia | GAJDO BARBER</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <a href="../index.html" class="brand">
+                <span class="brand-name">GAJDO</span>
+                <span class="brand-subtitle">BARBER SHOP</span>
+            </a>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active"><span>▦</span> Prehľad</a>
+                <a href="#calendar" class="nav-link"><span>▦</span> Kalendár</a>
+                <a href="#reservations" class="nav-link"><span>☷</span> Rezervácie</a>
+                <a href="#services" class="nav-link"><span>✂</span> Služby a cenník</a>
+                <a href="#reviews" class="nav-link"><span>★</span> Hodnotenia</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="profile-avatar">G</div>
+                    <div>
+                        <strong>GAJDO BARBER</strong>
+                        <small>Administrátor</small>
+                    </div>
+                </div>
+                <button id="logoutButton" class="logout-button">Odhlásiť sa</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">ADMINISTRAČNÝ PANEL</span>
+                    <h1>Prehľad</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-indicator"></span>
+                    <span>Administrácia</span>
+                </div>
+            </header>
+
+            <section id="dashboard" class="dashboard-section">
+                <div class="welcome-card">
+                    <div>
+                        <span class="eyebrow">VITAJTE V ADMINISTRÁCII</span>
+                        <h2>Spravujte svoje rezervácie.</h2>
+                        <p>Na jednom mieste môžete sledovať termíny, spravovať zákazníkov a upravovať dostupnosť.</p>
+                    </div>
+                    <div class="welcome-decoration">GB</div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Rezervácie dnes</span>
+                        <strong id="todayBookings">0</strong>
+                        <small>Potvrdené termíny</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Voľné hodiny</span>
+                        <strong id="freeSlots">0</strong>
+                        <small>Dostupné termíny</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Blokované hodiny</span>
+                        <strong id="blockedSlots">0</strong>
+                        <small>Vaša nedostupnosť</small>
+                    </article>
+                </div>
+            </section>
+
+            <section id="calendar" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PLÁNOVANIE</span>
+                        <h2>Denný kalendár</h2>
+                        <p>Prehľad všetkých rezervácií a dostupných hodín.</p>
+                    </div>
+                </div>
+
+                <div class="calendar-toolbar">
+                    <div class="date-navigation">
+                        <button id="previousDay" class="icon-button">←</button>
+                        <input type="date" id="calendarDate">
+                        <button id="nextDay" class="icon-button">→</button>
+                    </div>
+                    <button id="todayButton" class="secondary-button">Dnes</button>
+                </div>
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot available"></i> Voľné</span>
+                    <span><i class="legend-dot booked"></i> Rezervované</span>
+                    <span><i class="legend-dot blocked"></i> Blokované</span>
+                </div>
+
+                <div id="calendarMessage" class="message"></div>
+                <div id="calendarContainer" class="calendar-grid">
+                    <div class="calendar-empty">Načítavam kalendár...</div>
+                </div>
+            </section>
+
+            <section id="reservations" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ZÁKAZNÍCI</span>
+                        <h2>Rezervácie na vybraný deň</h2>
+                        <p>Podrobnosti o jednotlivých zákazníkoch.</p>
+                    </div>
+                </div>
+                <div id="reservationsContainer" class="reservations-container">
+                    <div class="calendar-empty">Rezervácie sa zobrazia po načítaní kalendára.</div>
+                </div>
+            </section>
+
+            <section id="services" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PONUKA BARBER SHOPU</span>
+                        <h2>Služby a cenník</h2>
+                        <p>Upravujte služby, ceny a ich dostupnosť pre zákazníkov.</p>
+                    </div>
+                </div>
+
+                <div class="service-editor">
+                    <div class="service-editor-heading">
+                        <div>
+                            <h3 id="serviceFormTitle">Pridať novú službu</h3>
+                            <p>Vyplňte údaje služby, ktoré sa zobrazia zákazníkom.</p>
+                        </div>
+                        <span class="editor-icon">✂</span>
+                    </div>
+
+                    <form id="serviceForm">
+                        <input type="hidden" id="serviceId">
+
+                        <div class="service-form-grid">
+                            <label class="form-field">
+                                <span>Názov služby</span>
+                                <input id="serviceName" type="text" maxlength="80" placeholder="Napr. Pánsky strih"
+                                    required>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Cena (€)</span>
+                                <input id="servicePrice" type="number" min="0" step="0.01" placeholder="25" required>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Trvanie (minúty)</span>
+                                <input id="serviceDuration" type="number" min="5" max="480" step="5" value="60"
+                                    required>
+                            </label>
+
+                            <label class="form-field full-width">
+                                <span>Popis služby</span>
+                                <textarea id="serviceDescription" maxlength="500" rows="3"
+                                    placeholder="Krátky popis služby..."></textarea>
+                            </label>
+                        </div>
+
+                        <div class="service-form-actions">
+                            <button type="submit" id="saveServiceButton" class="admin-action-button">
+                                Uložiť službu
+                            </button>
+                            <button type="button" id="cancelServiceEdit" class="text-button" hidden>
+                                Zrušiť úpravu
+                            </button>
+                            <span id="serviceMessage" class="service-message"></span>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="services-list-heading">
+                    <div>
+                        <h3>Všetky služby</h3>
+                        <p>Aktívne aj momentálne skryté služby.</p>
+                    </div>
+                    <span id="servicesCount" class="services-count">0 služieb</span>
+                </div>
+
+                <div id="servicesContainer" class="services-grid">
+                    <div class="calendar-empty">Načítavam služby...</div>
+                </div>
+            </section>
+
+            <section id="reviews" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SPÄTNÁ VÄZBA</span>
+                        <h2>Hodnotenia zákazníkov</h2>
+                        <p>Priestor na správu recenzií a hodnotení barber shopu.</p>
+                    </div>
+                </div>
+
+                <div class="reviews-placeholder">
+                    <div class="reviews-placeholder-icon">★</div>
+                    <h3>Správa hodnotení</h3>
+                    <p>
+                        Táto sekcia je pripravená v administrácii.
+                        Po doplnení systému recenzií sa tu budú zobrazovať
+                        hodnotenia zákazníkov a možnosti ich schvaľovania.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                <span>GAJDO BARBER</span>
+                <span>Administrácia · 2026</span>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+
+</html>

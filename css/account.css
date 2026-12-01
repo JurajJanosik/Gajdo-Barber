@@ -1,0 +1,290 @@
+
+:root {
+    --gold: #c8a46a;
+    --bg: #101010;
+    --card: #191919;
+    --text: #f5f2ec;
+    --muted: #a5a19a;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.account-header {
+    min-height: 85px;
+    padding: 18px max(5%, calc((100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #141414;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.brand-subtitle {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.logout-button {
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.logout-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.account-main {
+    width: min(1120px, calc(100% - 40px));
+    margin: 60px auto 80px;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.eyebrow,
+.card-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.welcome-section h1 {
+    margin: 15px 0 10px;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 500;
+}
+
+.welcome-section h1 span {
+    color: var(--gold);
+}
+
+.welcome-section p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.new-booking-button {
+    padding: 16px 23px;
+    background: var(--gold);
+    color: #151515;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.new-booking-button:hover {
+    background: transparent;
+    outline: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.account-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.card-heading h2 {
+    margin: 9px 0 0;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.card-icon {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #151515;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.detail-item {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.detail-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-item strong {
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.account-status {
+    color: #9dc99c;
+}
+
+.empty-state {
+    min-height: 220px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    background: rgba(255,255,255,.015);
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.text-link {
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.account-message {
+    display: none;
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid rgba(220,100,100,.3);
+    background: rgba(220,100,100,.08);
+    color: #f0aaaa;
+    font-size: 13px;
+}
+
+.account-message.visible {
+    display: block;
+}
+
+.account-footer {
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-main {
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 450px) {
+    .account-header {
+        padding: 15px 18px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .logout-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .account-main {
+        width: calc(100% - 28px);
+    }
+
+    .account-card {
+        padding: 22px;
+    }
+}

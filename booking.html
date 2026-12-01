@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>Rezervácia termínu | GAJDO BARBER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+    <header class="booking-header">
+        <a href="index.html" class="booking-logo">
+            GAJDO <span>BARBER</span>
+        </a>
+
+        <a href="index.html" class="back-link">← SPÄŤ NA WEB</a>
+    </header>
+
+    <main class="booking-main">
+        <div class="booking-intro">
+            <span class="eyebrow">GAJDO BARBER · ONLINE REZERVÁCIE</span>
+            <h1>Rezervujte si <span>svoj termín.</span></h1>
+            <p>Vyberte si službu, dátum a čas, ktorý vám vyhovuje.</p>
+        </div>
+
+        <div class="booking-layout">
+
+            <section class="booking-panel">
+                <div class="step-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h2>Vyberte službu</h2>
+                        <p>Zvoľte si požadovanú službu.</p>
+                    </div>
+                </div>
+
+                <div id="servicesList" class="services-list">
+                    <div class="loading-message">Načítavam služby...</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="step-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h2>Vyberte dátum</h2>
+                        <p>Vyberte deň, ktorý vám vyhovuje.</p>
+                    </div>
+                </div>
+
+                <div class="date-wrapper">
+                    <label for="bookingDate">Dátum rezervácie</label>
+                    <input type="date" id="bookingDate">
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="step-heading">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h2>Vyberte čas</h2>
+                        <p>Dostupné termíny sa aktualizujú automaticky.</p>
+                    </div>
+                </div>
+
+                <div id="timeSlots" class="time-slots">
+                    <p class="empty-message">Najskôr vyberte dátum.</p>
+                </div>
+            </section>
+
+            <aside class="booking-summary">
+                <span class="eyebrow">VAŠA REZERVÁCIA</span>
+                <h2>Prehľad termínu</h2>
+
+                <div class="summary-item">
+                    <span>Služba</span>
+                    <strong id="summaryService">Nevybraná</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Dátum</span>
+                    <strong id="summaryDate">Nevybraný</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Čas</span>
+                    <strong id="summaryTime">Nevybraný</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Trvanie rezervácie</span>
+                    <strong>60 minút</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Celková cena</span>
+                    <strong id="summaryPrice">0 €</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div id="authSection" class="auth-section">
+                    <h3>Prihlásenie</h3>
+                    <p>Pre dokončenie rezervácie sa prihláste alebo vytvorte účet.</p>
+
+                    <div id="authUser" class="auth-user" hidden></div>
+
+                    <div id="authForms">
+                        <div class="auth-tabs">
+                            <button type="button" class="auth-tab active" data-auth-tab="login">Prihlásenie</button>
+                            <button type="button" class="auth-tab" data-auth-tab="register">Registrácia</button>
+                        </div>
+
+                        <form id="loginForm" class="auth-form">
+                            <input type="email" id="loginEmail" placeholder="E-mailová adresa" required>
+                            <input type="password" id="loginPassword" placeholder="Heslo" required>
+                            <button type="submit" class="auth-submit">PRIHLÁSIŤ SA</button>
+                        </form>
+
+                        <form id="registerForm" class="auth-form" hidden>
+                            <input type="text" id="registerName" placeholder="Meno a priezvisko" required>
+                            <input type="email" id="registerEmail" placeholder="E-mailová adresa" required>
+                            <input type="password" id="registerPassword" placeholder="Heslo (min. 6 znakov)" minlength="6" required>
+                            <button type="submit" class="auth-submit">VYTVORIŤ ÚČET</button>
+                        </form>
+
+                        <div class="auth-or"><span>alebo</span></div>
+
+                        <button type="button" id="googleLogin" class="google-button">
+                            <span class="google-icon">G</span>
+                            Pokračovať cez Google
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bookingMessage" class="booking-message" role="status"></div>
+
+                <button type="button" id="confirmBooking" class="confirm-button" disabled>
+                    POTVRDIŤ REZERVÁCIU
+                    <span>↗</span>
+                </button>
+
+                <p class="summary-note">
+                    Rezervácia bude potvrdená po úspešnom uložení termínu.
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="booking-footer">
+        <a href="index.html">GAJDO BARBER</a>
+        <span>© 2026 · Všetky práva vyhradené</span>
+    </footer>
+
+    <script type="module" src="js/booking.js"></script>
+</body>
+</html>

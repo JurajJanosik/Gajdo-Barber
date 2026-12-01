@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zákaznícka zóna GAJDO BARBER.">
+    <title>Môj účet | GAJDO BARBER</title>
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+
+    <header class="account-header">
+        <a href="index.html" class="brand">
+            <span class="brand-name">GAJDO</span>
+            <span class="brand-subtitle">BARBER</span>
+        </a>
+
+        <button type="button" class="logout-button" id="logoutButton">
+            Odhlásiť sa <span>↗</span>
+        </button>
+    </header>
+
+    <main class="account-main">
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">ZÁKAZNÍCKA ZÓNA</span>
+                <h1>Vitaj, <span id="customerName">zákazník</span>.</h1>
+                <p>Všetko dôležité o tvojich návštevách na jednom mieste.</p>
+            </div>
+
+            <a href="index.html#booking" class="new-booking-button">
+                Rezervovať termín <span>→</span>
+            </a>
+        </section>
+
+        <section class="account-grid">
+
+            <!-- PROFIL -->
+            <article class="account-card profile-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-label">OSOBNÉ ÚDAJE</span>
+                        <h2>Môj profil</h2>
+                    </div>
+
+                    <div class="card-icon">01</div>
+                </div>
+
+                <div class="profile-avatar" id="profileAvatar">
+                    G
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <span>Meno a priezvisko</span>
+                        <strong id="profileName">Načítavam...</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>E-mailová adresa</span>
+                        <strong id="profileEmail">Načítavam...</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Stav účtu</span>
+                        <strong class="account-status">Aktívny účet</strong>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REZERVÁCIE -->
+            <article class="account-card reservations-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-label">TVOJE TERMÍNY</span>
+                        <h2>Moje rezervácie</h2>
+                    </div>
+
+                    <div class="card-icon">02</div>
+                </div>
+
+                <div class="empty-state" id="reservationsContainer">
+                    <div class="empty-icon">✂</div>
+                    <h3>Zatiaľ nemáš rezerváciu.</h3>
+                    <p>Keď si vytvoríš termín, zobrazí sa tu.</p>
+
+                    <a href="index.html#booking" class="text-link">
+                        Vybrať termín →
+                    </a>
+                </div>
+            </article>
+
+            <!-- HISTÓRIA -->
+            <article class="account-card history-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-label">PREDCHÁDZAJÚCE NÁVŠTEVY</span>
+                        <h2>História návštev</h2>
+                    </div>
+
+                    <div class="card-icon">03</div>
+                </div>
+
+                <div class="empty-state" id="historyContainer">
+                    <div class="empty-icon">◷</div>
+                    <h3>Zatiaľ tu nič nie je.</h3>
+                    <p>Po absolvovaní prvej návštevy sa tu zobrazí jej história.</p>
+                </div>
+            </article>
+
+        </section>
+
+        <p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
+
+    </main>
+
+    <footer class="account-footer">
+        © 2026 GAJDO BARBER. Všetky práva vyhradené.
+    </footer>
+
+    <script type="module" src="js/account.js"></script>
+
+</body>
+</html>
